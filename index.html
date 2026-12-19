@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Eilandstreken • Vol Gas op Flakkee!</title>
+<link rel="icon" href="Eilandstreken-logo.png">
+<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="eilandkaart.css">
+</head>
+<body data-page="home">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4Q5 1 8 3L21 11Q23 12 21 14L8 22Q5 23 5 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z" fill="currentColor"/><path d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z" fill="currentColor"/><path d="M16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></symbol>
+<symbol id="pad" viewBox="0 0 24 24"><path d="M6 5H18Q21 5 22 13L23 17Q23 21 19 19L15 15H9L5 19Q1 21 1 17L2 13Q3 5 6 5Z"/><path d="M5 10H9M7 8V12M15 11H15.2M18 9H18.2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M10 5L3 12L10 19M3 12H21"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M7 5V19M17 5V19"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M3 5V11H9M3 11A9 9 0 1 1 5 18"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3M5 4Q9 1 13 4T21 4V15Q17 18 13 15T5 15" fill="currentColor"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z"/><circle cx="12" cy="9" r="2" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<div id="coast"></div>
+<figure><canvas id="view" aria-label="Stellendam in 3D"></canvas></figure>
+<main>
+<section id="home">
+ <div id="record" hidden></div>
+ <img id="logo" src="Eilandstreken-logo.png" alt="Eilandstreken — Vol Gas op Flakkee!" draggable="false">
+ <div class="stack">
+  <button class="primary" data-act="choose"><svg><use href="#play"/></svg>Spelen</button>
+  <button class="secondary" data-act="guide"><svg><use href="#pad"/></svg>Besturing</button>
+ </div>
+</section>
+<section id="choose" hidden>
+ <div class="card">
+  <div class="eyebrow">Jouw personage</div>
+  <h1>Wie rijdt er?</h1>
+  <div id="options"></div>
+  <button class="primary" data-act="begin">Naar het plein <svg><use href="#play"/></svg></button>
+ </div>
+ <button class="back" data-act="back" aria-label="Terug"><svg><use href="#back"/></svg></button>
+</section>
+<section id="game" hidden>
+ <div id="mission"><svg><use href="#flag"/></svg><div><small id="goal"></small><b id="task"></b></div></div>
+ <button class="round" data-act="pause" aria-label="Pauze"><svg><use href="#pause"/></svg></button>
+ <div id="minimap"><canvas id="map" width="320" height="320" aria-label="Minikaart"></canvas><div id="street"></div></div>
+ <div id="minimap2"><canvas id="map2" width="320" height="320" aria-label="Minikaart speler twee"></canvas><div id="street2"></div></div>
+ <div id="divider"></div>
+ <b class="tag" id="p1" hidden>1</b><b class="tag" id="p2" hidden>2</b>
+ <div id="guestInfo"><b>2</b><span id="guestTool"></span><small id="guestTip"></small></div>
+ <div id="action"></div>
+ <div id="speedbox">
+  <div id="model"></div><strong id="speed">0</strong><small>km/u</small>
+  <div class="gauge">NITRO<i><b id="boost"></b></i></div>
+  <div class="gauge">AUTO<i><b id="health"></b></i></div>
+ </div>
+ <div id="gear"><i></i><b id="tool"></b><small id="switch"></small></div>
+ <div id="alarm" hidden><span>Stennis</span><i></i><i></i><i></i><i></i><i></i></div>
+ <div id="combo" hidden></div>
+ <aside id="finish" aria-live="polite" hidden>
+  <div><b id="result"></b><strong id="metres"></strong></div>
+  <div id="score"></div><button data-act="retry" id="retry"></button><i id="timer"></i>
+ </aside>
+ <div id="loading" role="status" hidden>Kaart laden…</div>
+ <div id="toast" role="status"></div>
+</section>
+<section class="overlay" id="pauseMenu" hidden>
+ <div class="card center"><header><h1>Pauze</h1><span id="wallet"></span></header>
+ <div class="choices"><div>
+ <div class="eyebrow">Jouw spel</div>
+ <button data-act="resume">Verder spelen</button>
+ <button data-act="again">Terug naar de start</button>
+ <button data-act="free">Vrij rondrijden</button>
+ <button data-act="garage">Garage &amp; pechhulp</button>
+ <button data-act="camera">Camera • Vast</button>
+ <button data-act="guide">Besturing</button>
+ <button data-act="home">Hoofdmenu</button>
+ </div><div>
+ <div class="eyebrow">Op pad in Stellendam</div>
+ <button data-act="bakker">Hagelslag op hol</button>
+ <button data-act="race">Korenlustrun</button>
+ <button data-act="park">De polderlooping</button>
+ <button data-act="duck">Eendenjacht</button>
+ <button data-act="quay">Naar de waterkant</button>
+ <button data-act="dike">Over de dijk</button>
+ <button data-act="tunnel">Door het tunneltje</button>
+ </div><div>
+ <div class="eyebrow">Extra streken</div>
+ <button data-act="daken">Dakspetters</button>
+ <button data-act="forest">Bossprint</button>
+ <button data-act="water">Watersprong</button>
+ <button data-act="harbor">Haring in de lucht</button>
+ <button data-act="island">Eilandkaart</button>
+ <button data-act="duo"><svg><use href="#pad"/></svg>Samen spelen</button>
+ <button data-act="mix"><svg><use href="#sound"/></svg>Geluid &amp; radio</button>
+ </div></div>
+ <div id="description"></div>
+ </div>
+</section>
+<section class="overlay" id="duo" hidden>
+ <div class="card center">
+  <div class="eyebrow">Samen op de bank</div>
+  <h1>Speler twee</h1>
+  <p id="duoHelp"></p>
+  <div id="outfit2" class="adjust"></div>
+  <button data-act="connect" class="primary">Meespelen</button>
+  <button data-act="pause">Terug</button>
+ </div>
+</section>
+<section class="overlay" id="mix" hidden>
+ <div class="card center">
+  <div class="eyebrow">Eilandgolven</div><h1>Geluid &amp; radio</h1>
+  <div id="levels" class="adjust"></div>
+  <p>Wissel tijdens het rijden met ← en → op de D-pad of met [ en ].</p>
+  <button data-act="pause">Terug</button>
+ </div>
+</section>
+<section class="overlay" id="garage" hidden>
+ <div class="card center">
+  <div class="eyebrow" id="balance"></div>
+  <h1>Garage Bol</h1>
+  <button data-act="repair">Gratis pechhulp</button>
+  <p>Een reuzenboterham met hagelslag voor op je Polder Rally. Eenmaal gekocht wissel je gratis.</p>
+  <button data-act="roof"></button>
+  <button data-act="sprinkles" hidden>Hagelslaglak</button>
+  <button data-act="unstick">Auto loszetten</button>
+  <button data-act="pause"><svg><use href="#back"/></svg>Terug</button>
+ </div>
+</section>
+<section class="overlay" id="island" hidden></section>
+<section class="overlay" id="guide" hidden>
+ <div class="card center guide">
+ <h1>Besturing</h1>
+ <div id="bindings"></div>
+ <p>Laat de rem na stilstand los en rem opnieuw om achteruit te rijden.</p>
+ <button data-act="back"><svg><use href="#back"/></svg>Terug</button>
+ <details><summary>Kaartbronnen</summary>
+ Eiland • <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="kaart-LICENSE.txt">ODbL 1.0</a> · AHN4 via PDOK (raster 2 m, geschatte brughoogtes). Stellendam • BAG, BGT en AHN4 (maaiveld 4 m, wegdek 2 m, geschatte waterpeilen) via <a href="https://api.pdok.nl/">PDOK</a>. Bewerkte gebouwhoogten en kerkdaken van <a href="https://docs.3dbag.nl/nl/copyright/">3DBAG, 3D geoinformation research group en 3DGI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Winkelgevels en stunts zijn fictief.
+ </details>
+ </div>
+</section>
+
+<nav id="tools">
+ <button class="round" data-act="sound" aria-label="Geluid aan of uit" title="Geluid aan of uit"><svg><use href="#sound"/></svg></button>
+ <button class="round" data-act="screen" aria-label="Volledig scherm" title="Volledig scherm"><svg><use href="#expand"/></svg></button>
+</nav>
+<div id="prompt"></div>
+<div id="notice" role="status"></div>
+</main>
+<div id="error">Eilandstreken laden…</div>
+<script src="spel.js"></script>
+</body></html>
