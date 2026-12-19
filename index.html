@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css">
+<link rel="stylesheet" href="stijl.css?v=touch1">
 <link rel="stylesheet" href="eilandkaart.css">
 </head>
 <body data-page="home">
@@ -52,6 +52,18 @@
  <b class="tag" id="p1" hidden>1</b><b class="tag" id="p2" hidden>2</b>
  <div id="guestInfo"><b>2</b><span id="guestTool"></span><small id="guestTip"></small></div>
  <div id="action"></div>
+ <div id="touch">
+  <button id="stick" data-hold aria-label="Lopen en sturen"><i></i></button>
+  <div id="pedals">
+   <button id="drift" data-hold aria-label="Handrem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M4 5q-5 7 0 14M20 5q5 7 0 14M12 8v5m0 3h0"/></svg>Drift</button>
+   <button id="nitro" data-hold><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Nitro</button>
+   <button id="brake" data-hold>Rem</button><button id="gas" data-hold>Gas</button>
+  </div>
+  <button id="spray" data-hold aria-label="Richten en spuiten"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></i>Spuit</button>
+  <button id="swap" data-act="gadget"><svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>Wissel</button>
+  <button id="door" data-act="door"><svg viewBox="0 0 24 24"><path d="m3 11 3-6h12l3 6v7H3zM3 11h18M6 18v2m12-2v2M7 14h1m8 0h1"/></svg><span id="doorLabel">Instappen</span></button>
+  <button id="interact" data-act="retry" hidden></button>
+ </div>
  <div id="speedbox">
   <div id="model"></div><strong id="speed">0</strong><small>km/u</small>
   <div class="gauge">NITRO<i><b id="boost"></b></i></div>
@@ -134,6 +146,12 @@
 <section class="overlay" id="guide" hidden>
  <div class="card center guide">
  <h1>Besturing</h1>
+ <div id="touchGuide">
+  <p><b>Links</b> · Beweeg de stick om te lopen of te sturen. Hoe verder je schuift, hoe sterker je stuurt.</p>
+  <p><b>Te voet</b> · Houd Spuit vast voor richthulp of sleep om te richten. Tik bij een auto op Instappen of Lenen.</p>
+  <p><b>In de auto</b> · Houd Gas of Rem vast. Schuif naar de onderrand voor minder kracht. Schuif van Gas naar Nitro voor een boost of naar Drift voor de handrem.</p>
+  <p><b>Camera</b> · Veeg op het speelveld opzij om te draaien en omhoog of omlaag om te zoomen. Tik op de minikaart voor de eilandkaart.</p>
+ </div>
  <div id="bindings"></div>
  <p>Laat de rem na stilstand los en rem opnieuw om achteruit te rijden.</p>
  <button data-act="back"><svg><use href="#back"/></svg>Terug</button>
@@ -151,5 +169,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js"></script>
+<script src="spel.js?v=touch1"></script>
 </body></html>
