@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css?v=eiland2">
+<link rel="stylesheet" href="stijl.css?v=bank3">
 <link rel="stylesheet" href="eilandkaart.css">
 <link rel="stylesheet" href="eilandboek.css">
 </head>
@@ -119,8 +119,13 @@
 <section class="overlay" id="duo" hidden>
  <div class="card center">
   <div class="eyebrow">Samen op de bank</div>
-  <h1>Speler twee</h1>
-  <p id="duoHelp"></p>
+  <h1>Samen spelen</h1>
+  <div class="adjust">
+   <button data-act="bind1"><svg><use href="#pad"/></svg><span>Speler 1</span><b id="pad1"></b></button>
+   <button data-act="bind2"><svg><use href="#pad"/></svg><span>Speler 2</span><b id="pad2"></b></button>
+  </div>
+  <p id="duoHelp" role="status"></p>
+  <div class="eyebrow">Outfit speler 2</div>
   <div id="outfit2" class="adjust"></div>
   <button data-act="connect" class="primary">Meespelen</button>
   <button data-act="pause">Terug</button>
@@ -248,5 +253,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js?v=eiland2"></script>
+<script src="spel.js?v=bank3"></script>
 </body></html>
