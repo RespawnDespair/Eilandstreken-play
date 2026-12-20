@@ -1,6 +1,6 @@
 Goeree-Overflakkee • Eilandstreken
 Kaartgegevens © OpenStreetMap contributors, https://www.openstreetmap.org/copyright
-Bewerkt uit Geofabrik Zuid-Holland en OSM-relatie 8115771, december 2026.
+Bewerkt uit Geofabrik Zuid-Holland en OSM-relaties 8115771 en 13071868, december 2026.
 De afgeleide database in eiland/ is beschikbaar onder de Open Database License 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/
 De JSON-bestanden in die map zijn de machineleesbare database. atlas.json
@@ -12,3 +12,9 @@ Terrein • AHN4 DTM via PDOK, CC0, raster 2 m en overzicht 12,5 m, https://www.
 Stellendam • BAG, BGT en AHN4 via PDOK. Bewerkte gebouwhoogten en kerkdaken van
 3DBAG, 3D geoinformation research group en 3DGI, https://docs.3dbag.nl/nl/copyright/
 CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Polder en straatverlichting • Akker- en weidegrenzen, verkeerslichten en
+aanvullende lantaarns uit OpenStreetMap (ODbL, zie boven). Lichtmasten uit
+de Basisregistratie Grootschalige Topografie (Kadaster, PDOK, collectie Paal).
+https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/paal
+De gewassen, dieren en schakeltijden zijn spelinvulling.

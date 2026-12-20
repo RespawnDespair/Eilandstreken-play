@@ -93,3 +93,18 @@ body[data-page=drivers] figure{visibility:visible}
 #gear[data-tool=magnet] i{background:#ff8b1d;border-radius:4px 4px 50% 50%}
 #gear[data-tool=bubble] i{background:#66ff9e;border-radius:50%}
 @media(min-height:501px){#pauseMenu .choices button{min-height:2.33rem}}
+#compare .card{width:min(43rem,96vw);padding:1.15rem 1.5rem;gap:.44rem;font-size:.81rem}
+#compare h1{font-size:1.87rem}
+#compare table{border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}
+#compare th,#compare td{padding:.24rem .46rem;white-space:nowrap}
+#compare th,#compare td:nth-child(3){color:#ffdc54}
+#compare :is(th,td):is(:first-child,:last-child){text-align:left}
+#compare tbody tr:nth-child(odd){background:#ffffff0d}
+#compare tbody .current{box-shadow:inset .2rem 0 #46edbc;color:#8effdf}
+#compare td:last-child,#compare table+div{font-size:.72rem;color:#c2d9ff}
+#compare button{align-self:center}
+@media(max-aspect-ratio:1/1){
+ #compare :is(td,th):last-child{display:none}
+ #compare .card{font-size:min(1.45rem,3.75vw);padding:1rem}
+ #compare table+div{font-size:min(1.2rem,3.5vw)}
+}

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css?v=friet1">
-<link rel="stylesheet" href="eilandkaart.css">
-<link rel="stylesheet" href="eilandboek.css?v=friet1">
+<link rel="stylesheet" href="stijl.css?v=cab6e33">
+<link rel="stylesheet" href="eilandkaart.css?v=cab6e33">
+<link rel="stylesheet" href="eilandboek.css?v=cab6e33">
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -105,7 +105,6 @@
  <button data-act="tunnel">Door het tunneltje</button>
  </div><div>
  <div class="eyebrow">Extra streken</div>
- <button data-act="daken">Dakspetters</button>
  <button data-act="forest">Bossprint</button>
  <button data-act="water">Watersprong</button>
  <button data-act="harbor">Haring in de lucht</button>
@@ -149,9 +148,22 @@
   <button data-act="roof"></button>
   <button data-act="sprinkles" hidden>Hagelslaglak</button>
   <button data-act="unstick">Auto loszetten</button>
+  <button data-act="compare">Voertuigen vergelijken</button>
   <button data-act="drivers">Bestuurders &amp; specials</button>
   <button data-act="showCars">Mijn schuurvondsten</button>
   <button data-act="pause"><svg><use href="#back"/></svg>Terug</button>
+ </div>
+</section>
+<section class="overlay" id="compare" hidden>
+ <div class="card">
+  <div class="eyebrow">Garage Bol · zonder nitro</div>
+  <h1>Voertuigen vergelijken</h1>
+  <table>
+   <thead><tr><th>Voertuig</th><th>Weg</th><th>Terrein</th><th>0–50</th><th>Kenmerk</th></tr></thead>
+   <tbody id="carStats"></tbody>
+  </table>
+  <div>Topsnelheid in km/u op de weg en in gras of zand. Sprint op de weg. + betekent een opgevoerde motor.</div>
+  <button data-act="garage">Terug naar Garage Bol</button>
  </div>
 </section>
 <section id="drivers" hidden>
@@ -307,5 +319,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js?v=bermen1"></script>
+<script src="spel.js?v=cab6e33"></script>
 </body></html>
