@@ -35,3 +35,27 @@
 #island footer{bottom:0;left:0;right:0;height:6.8vh;display:flex;justify-content:center;align-items:center;gap:2.5rem;background:var(--ink);font-size:.88rem}
 .pad #island kbd{font-size:0;padding:.08rem .4rem;display:inline-flex;align-items:center;justify-content:center;border-radius:1rem;min-width:1.4rem;margin-right:.18rem}
 .pad #island kbd::after{content:attr(data-pad);font-size:.84rem}
+#island .card:has(.events){max-height:76vh;overflow-y:auto}
+#island .events{flex-shrink:0;text-align:center;padding:.45rem;background:#081d42;border-radius:.9rem}
+#island .event-nav{display:flex;align-items:center;justify-content:space-between;gap:.35rem}
+#island .event-nav button{min-width:1.9rem;min-height:2.15rem;padding:0;font:1.65rem/.8 Lilita}
+#island .event-nav .event-open{flex:1;font:1rem Lilita}
+#island .event-title small{display:block;color:var(--flag);font-size:.72rem}
+#island .event-title b{font:1.1rem Lilita}
+#island .event-info{font-size:.8rem;color:#c7e5ff}
+#island .event-info strong{display:block;margin:.2rem 0;color:var(--gold)}
+#island .card .board{font-size:.86rem;min-height:2.15rem}
+.touch #island .card:has(.events){max-height:calc(100dvh - var(--top) - var(--low) - 48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.touch #island .card:has(.events)>:is(.town,.events,.board[hidden]+.passport,.primary:has(+.fast[hidden])){grid-column:1/-1}
+.touch #island .card:has(.events)>button{min-width:0;padding:.25rem;font-size:.95rem}
+.touch #island .event-nav button{min-height:34px;min-width:34px}
+.touch #island .event-title small{letter-spacing:.06em}
+@media(orientation:landscape) and (max-height:500px){
+ .touch #island .card:has(.events){width:min(20rem,38vw)}
+ .touch #island .card:has(.events) .passport{font-size:.85rem}
+}
+@media(orientation:portrait){
+ .touch #island .card:has(.events){max-height:54dvh}
+ .touch #island:has(.events) .source{top:calc(var(--top) + 52px);bottom:auto}
+ .touch #island:has(.events) .scale{top:30%}
+}

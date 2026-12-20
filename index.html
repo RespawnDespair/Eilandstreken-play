@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css?v=cab6e33">
-<link rel="stylesheet" href="eilandkaart.css?v=cab6e33">
-<link rel="stylesheet" href="eilandboek.css?v=cab6e33">
+<link rel="stylesheet" href="stijl.css?v=a86fbd3">
+<link rel="stylesheet" href="eilandkaart.css?v=a86fbd3">
+<link rel="stylesheet" href="eilandboek.css?v=a86fbd3">
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -33,20 +33,36 @@
  <div class="stack">
   <button class="primary" data-act="choose"><svg><use href="#play"/></svg>Spelen</button>
   <button class="secondary" data-act="guide"><svg><use href="#pad"/></svg>Besturing</button>
+  <button class="secondary" data-act="account1" hidden>Speler 1 · Gast</button>
+ </div>
+</section>
+<section class="overlay" id="login" hidden>
+ <div class="card center">
+  <div class="eyebrow" id="seat"></div>
+  <h1 id="loginTitle">Wie rijdt er?</h1>
+  <p id="loginHelp" role="status"></p>
+  <button data-act="login" class="primary">Inloggen</button>
+  <button data-act="register">Nieuwe passkey maken</button>
+  <button data-act="logout">Uitloggen</button>
+  <button data-act="loginBack">Terug</button>
  </div>
 </section>
 <section id="choose" hidden>
- <div class="card">
-  <div class="eyebrow">Jouw personage</div>
-  <h1>Wie rijdt er?</h1>
-  <div id="options"></div>
-  <button class="primary" data-act="begin">Naar het plein <svg><use href="#play"/></svg></button>
+ <div id="fitting" class="card">
+  <header><button class="round" data-act="fitBack" aria-label="Terug"><svg><use href="#back"/></svg></button>
+   <div><small id="fitPlayer"></small><h1>Kledingkast</h1></div>
+   <button id="fitFunds" data-act="fitWallet"></button>
+  </header>
+  <nav id="fitTabs" aria-label="Categorie"></nav>
+  <div id="options" aria-label="Artikelen"></div>
+  <div id="fitInfo"><strong id="fitName"></strong><span id="fitDetail" role="status"></span></div>
+  <footer><button data-act="fitApply"></button><button class="primary" data-act="begin">Naar het plein</button></footer>
  </div>
- <button class="back" data-act="back" aria-label="Terug"><svg><use href="#back"/></svg></button>
 </section>
 <section id="game" hidden>
  <div id="mission"><svg><use href="#flag"/></svg><div><small id="goal"></small><b id="task"></b></div></div>
  <button class="round" data-act="pause" aria-label="Pauze"><svg><use href="#pause"/></svg></button>
+ <div class="turnGuide" id="turn1" hidden></div><div class="turnGuide" id="turn2" hidden></div>
  <div id="minimap"><canvas id="map" width="320" height="320" aria-label="Minikaart"></canvas><div id="street"></div></div>
  <div id="minimap2"><canvas id="map2" width="320" height="320" aria-label="Minikaart speler twee"></canvas><div id="street2"></div></div>
  <div id="divider"></div>
@@ -88,21 +104,20 @@
  <button data-act="again">Terug naar de start</button>
  <button data-act="free">Vrij rondrijden</button>
  <button data-act="garage">Garage &amp; pechhulp</button>
+ <button data-act="closet1">Kledingkast</button>
  <button data-act="camera">Camera • Vast</button>
  <button data-act="guide">Besturing</button>
  <button data-act="tuning">Beeld &amp; besturing</button>
  <button data-act="home">Hoofdmenu</button>
  </div><div>
  <div class="eyebrow">Op pad</div>
+ <button data-act="club1" hidden class="highlight">Eilandclub · Ranglijst</button>
  <button data-act="book" class="highlight">Eilandboek · 14 ritten</button>
  <button class="highlight" data-act="festival">Operatie Frietstorm</button>
  <button data-act="bakker">Hagelslag op hol</button>
  <button data-act="race">Korenlustrun</button>
  <button data-act="park">De polderlooping</button>
  <button data-act="duck">Eendenjacht</button>
- <button data-act="quay">Naar de waterkant</button>
- <button data-act="dike">Over de dijk</button>
- <button data-act="tunnel">Door het tunneltje</button>
  </div><div>
  <div class="eyebrow">Extra streken</div>
  <button data-act="forest">Bossprint</button>
@@ -116,6 +131,48 @@
  <div id="description"></div>
  </div>
 </section>
+<section class="overlay" id="club" hidden>
+ <div class="card center">
+  <div class="eyebrow" id="clubName"></div>
+  <h1>Eilandclub</h1>
+  <div class="funds" id="clubBalance"></div>
+  <div id="clubGrid">
+   <div class="clubActions">
+    <button data-act="clubEvent"></button>
+    <button data-act="clubClass"></button>
+    <button data-act="clubCar"></button>
+    <button data-act="clubStart" class="primary">Start officiële rit</button>
+    <button data-act="clubShop">Kledingkast</button>
+    <button data-act="clubCars">Clubgarage</button>
+    <button data-act="clubBack">Terug</button>
+   </div>
+   <div id="podium">
+    <div class="eyebrow">Ranglijst · Top 10</div>
+    <ol id="standings"></ol>
+    <strong id="personal" role="status"></strong>
+   </div>
+  </div>
+  <div id="clubHelp"></div>
+ </div>
+</section>
+<section class="overlay" id="clubStore" hidden>
+ <div class="card center">
+  <div id="shopOwner" class="eyebrow"></div>
+  <h1>Clubgarage</h1>
+  <div class="funds" id="shopFunds"></div>
+  <div class="eyebrow">Garage · Onbegrensd</div>
+  <div class="clubActions" id="clubCars"></div>
+  <button data-act="storeBack">Terug</button>
+ </div>
+</section>
+<section class="overlay" id="trialPause" hidden>
+ <div class="card center">
+  <div class="eyebrow">Eilandclub</div>
+  <h1>Rit gepauzeerd</h1>
+  <button data-act="resume" class="primary">Verder rijden</button>
+  <button data-act="clubQuit">Poging stoppen</button>
+ </div>
+</section>
 <section class="overlay" id="duo" hidden>
  <div class="card center">
   <div class="eyebrow">Samen op de bank</div>
@@ -125,8 +182,9 @@
    <button data-act="bind2"><svg><use href="#pad"/></svg><span>Speler 2</span><b id="pad2"></b></button>
   </div>
   <p id="duoHelp" role="status"></p>
-  <div class="eyebrow">Outfit speler 2</div>
-  <div id="outfit2" class="adjust"></div>
+  <button data-act="closet2">Kledingkast · Speler 2</button>
+  <button data-act="account2" hidden>Speler 2 · Gast</button>
+
   <button data-act="connect" class="primary">Meespelen</button>
   <button data-act="pause">Terug</button>
  </div>
@@ -244,7 +302,7 @@
    <h2 id="rideTitle"></h2><p id="story"></p>
    <div class="stamp"><b id="rideMedal"></b><span id="rideTime"></span></div>
    <p id="rideGold"></p><p id="bookHint"></p>
-   <button class="primary" data-act="dorp">Start dorpsrit <svg><use href="#play"/></svg></button>
+   <button class="primary" data-act="dorp">Toon op kaart <svg><use href="#play"/></svg></button>
    <div class="flip"><button data-act="west" aria-label="Vorig dorp">‹</button><button data-act="bookBack">Terug</button><button data-act="east" aria-label="Volgend dorp">›</button></div>
   </div>
  </div>
@@ -319,5 +377,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js?v=cab6e33"></script>
+<script src="spel.js?v=a86fbd3"></script>
 </body></html>
