@@ -6,8 +6,8 @@
 #pauseMenu .choices>div{gap:.47rem}
 #pauseMenu .card{gap:.78rem}
 #pauseMenu #description{min-height:2.9rem}
-body:is([data-page=book],[data-page=collection],[data-page=tuning],[data-page=shop]) figure{visibility:visible}
-#book .spread,#collection .spread{width:min(50rem,94vw);display:grid;grid-template-columns:46% 54%;gap:0;max-height:94dvh;padding:0;overflow:auto;align-items:stretch}
+body:is([data-page=festival],[data-page=book],[data-page=collection],[data-page=tuning],[data-page=shop]) figure{visibility:visible}
+:is(#book,#collection,#festival) .spread{width:min(50rem,94vw);display:grid;grid-template-columns:46% 54%;gap:0;max-height:94dvh;padding:0;overflow:auto;align-items:stretch}
 .postcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(165deg,#38a2ed,#95f2ef 49%,#37bbd8 50%);border-right:3px dashed #fff8}
 .booktop{display:flex;justify-content:space-between;align-items:center;font:1rem Lilita;letter-spacing:.08em;text-transform:uppercase;padding:1.1rem 1.3rem;z-index:1}
 .booktop span+span{font:1000 .78rem Nunito;letter-spacing:.04em;border-radius:2rem;padding:.24rem .65rem;background:#0e3766aa}
@@ -54,7 +54,7 @@ body:is([data-page=book],[data-page=collection],[data-page=tuning],[data-page=sh
  .touch #pauseMenu .choices button{min-height:37px}
 }
 @media(max-aspect-ratio:1/1){
- #book .spread,#collection .spread{width:min(27rem,94vw);grid-template-columns:1fr;max-height:calc(100dvh - 60px)}
+ :is(#book,#collection,#festival) .spread{width:min(27rem,94vw);grid-template-columns:1fr;max-height:calc(100dvh - 60px)}
  .postcard{border-right:none;border-bottom:2px dashed #fff9;min-height:10rem;display:grid;grid-template-columns:54% 46%;grid-template-rows:auto 1fr}
  .booktop{grid-column:1/-1;padding:.8rem 1.1rem .1rem}
  .caption{padding:.7rem;align-self:stretch;align-content:center;background:#123e7538}
@@ -69,3 +69,27 @@ body:is([data-page=book],[data-page=collection],[data-page=tuning],[data-page=sh
 #paints button{justify-content:space-between}
 #paints b:before{content:'';display:inline-block;width:1em;height:1em;border:2px solid white;margin-right:.65rem;vertical-align:middle;border-radius:50%;background:var(--paint)}
 #shop p{margin-bottom:.55rem}
+body[data-page=drivers] figure{visibility:visible}
+#drivers .card{position:absolute;left:8%;top:50%;transform:translateY(-50%);width:min(42vw,24rem);max-height:92dvh;overflow:auto;animation:none}
+#drivers .stamp{justify-content:center}
+#drivers .primary{min-width:0;font-size:1.16rem}
+#driverLock{color:var(--gold)}
+#driverLock:empty{display:none}
+#drivers .flip{display:grid;grid-template-columns:1fr 2fr 1fr;gap:.7rem}
+@media(max-aspect-ratio:1/1){
+ .touch #drivers .card{inset:auto auto var(--low) 50%;width:min(90vw,24rem);max-height:49dvh;transform:translateX(-50%)}
+}
+
+#garage .card{max-height:92dvh;overflow:auto}
+.postcard.sunset{background:linear-gradient(170deg,#ff776e,#ffc463 48%,#43bfd7 73%)}
+.sunset .booktop{color:#16274c}
+.sunset .booktop span+span{color:white;background:#16274c}
+#weekTowns{color:#9fe9ed;font-size:.78rem}
+#festival .paper>button:not(.primary){font-size:.92rem}
+#festival .flip button[data-act=pause]{grid-column:2}
+.touch #touch #spray[data-tool=foam]{background:#1488c7}
+.touch #touch #spray[data-tool=magnet]{background:#db6908}
+.touch #touch #spray[data-tool=bubble]{background:#00895d}
+#gear[data-tool=magnet] i{background:#ff8b1d;border-radius:4px 4px 50% 50%}
+#gear[data-tool=bubble] i{background:#66ff9e;border-radius:50%}
+@media(min-height:501px){#pauseMenu .choices button{min-height:2.33rem}}

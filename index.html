@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css?v=bank3">
+<link rel="stylesheet" href="stijl.css?v=friet1">
 <link rel="stylesheet" href="eilandkaart.css">
-<link rel="stylesheet" href="eilandboek.css">
+<link rel="stylesheet" href="eilandboek.css?v=friet1">
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -95,6 +95,7 @@
  </div><div>
  <div class="eyebrow">Op pad</div>
  <button data-act="book" class="highlight">Eilandboek · 14 ritten</button>
+ <button class="highlight" data-act="festival">Operatie Frietstorm</button>
  <button data-act="bakker">Hagelslag op hol</button>
  <button data-act="race">Korenlustrun</button>
  <button data-act="park">De polderlooping</button>
@@ -148,8 +149,60 @@
   <button data-act="roof"></button>
   <button data-act="sprinkles" hidden>Hagelslaglak</button>
   <button data-act="unstick">Auto loszetten</button>
+  <button data-act="drivers">Bestuurders &amp; specials</button>
   <button data-act="showCars">Mijn schuurvondsten</button>
   <button data-act="pause"><svg><use href="#back"/></svg>Terug</button>
+ </div>
+</section>
+<section id="drivers" hidden>
+ <div class="card center">
+  <div class="eyebrow" id="driverCount"></div>
+  <h1 id="driverName"></h1>
+  <div class="stamp" id="driverCar"></div>
+  <p id="driverPerk"></p>
+  <button data-act="driveAs" class="primary">Rijden vanaf het plein</button>
+  <p id="driverLock"></p>
+  <div class="flip"><button data-act="prevDriver" aria-label="Vorige bestuurder">‹</button><button data-act="driverBack">Terug</button><button data-act="nextDriver" aria-label="Volgende bestuurder">›</button></div>
+ </div>
+</section>
+<section class="overlay" id="festival" hidden>
+ <div class="card spread">
+  <div class="postcard sunset">
+   <div class="booktop"><span>Eilandverhaal</span><span id="episodes"></span></div>
+   <svg viewBox="0 0 360 252" aria-hidden="true">
+    <circle cx="181" cy="142" r="115" fill="#ffef99"/>
+    <path fill="#fffbed" d="M0 64h99q-4-15-23-14Q55 17 30 43 7 39 0 52M360 104h-89q1-12 21-13 12-29 36-10 21-5 32 12"/>
+    <path fill="#da6071" d="M0 215v-52l22-21 27 23v15h9v-53l12-48 12 48v45l19-16 20 16 43 8 112-9 23-22 18 18v-22l24-23 23 25v68"/>
+    <path fill="#863f72" d="M0 184l25-13 31 16 70-12 149 14 56-23 29 10v76H0"/>
+    <path fill="#45bfd7" d="M0 207q70 12 145 0t215 0v45H0"/>
+    <path stroke="#fff9be" stroke-width="4" stroke-linecap="round" d="M21 229h32m15-9h19m193 10h39m-70 10h19M64 132h9"/>
+    <ellipse cx="184" cy="223" rx="68" ry="7" fill="#147098"/>
+    <g transform="rotate(-10 180 120)" stroke="#18284e" stroke-linejoin="round" stroke-linecap="round">
+     <path d="M147 171l-13 15-8 9m89-23 13 9 10 5M119 110q-38 12-38-31m160 39q29 17 42-5" fill="none" stroke-width="13"/>
+     <g fill="#4adecd" stroke-width="5">
+      <path d="M136 195q-36-32-43 0l38 16zm89-6q26-40 42-11l-32 24zM82 90Q55 81 66 64l12 9 7-14q21 15-3 31zm198 36q-14-23 6-29l1 14 16-6q5 19-23 21z"/>
+     </g>
+     <path fill="#ffbc28" stroke-width="5" d="M121 113 99 53l21-7 14 34-7-55 20-2 9 28 3-37h22v48l14-35 22 5-6 28 22-25 16 11-27 69z"/>
+     <path fill="#fff082" stroke-width="4" d="m137 109-8-51 19-4 9 38 11-52 18 4-2 48 20-33 16 8-11 38z"/>
+     <path fill="#ff4840" stroke-width="6" d="M108 87q68 24 141-1l-17 86q-51 23-105 0z"/>
+     <path stroke="#ffab46" stroke-width="7" fill="none" d="M122 99l14 65"/>
+     <rect x="132" y="106" width="97" height="41" rx="18" fill="#172749" stroke-width="3"/>
+     <path stroke="#74ffef" stroke-width="9" d="M151 119l11 8m44-8-10 8"/>
+     <path d="M165 155q19 23 37-1z" fill="white" stroke-width="4"/>
+    </g>
+    <path fill="#ffdc37" stroke="#fff5a4" stroke-width="2" d="M278 17l-15 33 12-1-9 24 33-38h-15l11-18zM33 95l-7 14-14 3 14 5 5 14 5-14 15-3-14-5z"/>
+   </svg>
+   <div class="caption"><h1>Operatie Frietstorm</h1><div id="episodeCount"></div><progress id="festivalBar" max="5"></progress></div>
+  </div>
+  <div class="paper">
+   <div id="episodeTown" class="eyebrow"></div>
+   <h2 id="episodeTitle"></h2><p id="episodeStory"></p>
+   <button class="primary" data-act="feest"></button>
+   <div class="eyebrow">Extra dorpsritten</div>
+   <button data-act="today"></button><button data-act="week"></button>
+   <p id="weekTowns"></p>
+   <div class="flip"><button data-act="prevEpisode" aria-label="Vorig hoofdstuk">‹</button><button data-act="pause">Terug</button><button data-act="nextEpisode" aria-label="Volgend hoofdstuk">›</button></div>
+  </div>
  </div>
 </section>
 <section class="overlay" id="book" hidden>
@@ -196,7 +249,7 @@
     <g stroke="#0f2345" stroke-width="5" stroke-linejoin="round">
      <path id="coach" fill="currentColor"/>
      <path id="panes" fill="#25537e"/>
-     <path d="M47 132h259" stroke="white" opacity=".85"/>
+     <path id="garageStripe" d="M47 132h259" stroke="white" opacity=".85"/>
      <path d="M40 143h21v12H40z" fill="#ef4456"/><path d="M286 136h27v13h-27z" fill="#fff2ae"/>
      <g fill="#14223b"><circle cx="94" cy="162" r="27"/><circle cx="253" cy="162" r="27"/></g>
      <g fill="#f0e2c6"><circle cx="94" cy="162" r="15"/><circle cx="253" cy="162" r="15"/></g>
@@ -211,7 +264,8 @@
    <button data-act="fixCar" class="primary"></button>
    <button data-act="takeCar" class="primary">Rijden vanaf het plein</button>
    <button data-act="paintCar" class="colour"><i data-shift="-1">‹</i><b id="paintChoice"></b><i data-shift="1">›</i></button>
-   <button data-act="buyPaint"></button><button data-act="engine"></button>
+   <button data-act="buyPaint"></button>
+   <button data-act="accent" class="colour"><i data-shift="-1">‹</i><b id="accentChoice"></b><i data-shift="1">›</i></button><button data-act="engine"></button>
    <div class="flip"><button data-act="prevFind" aria-label="Vorige auto">‹</button><button data-act="collectionBack">Terug</button><button data-act="nextFind" aria-label="Volgende auto">›</button></div>
   </div>
  </div>
@@ -253,5 +307,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js?v=bank3"></script>
+<script src="spel.js?v=friet1"></script>
 </body></html>
