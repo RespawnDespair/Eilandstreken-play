@@ -274,6 +274,8 @@ html.touch{font-size:clamp(14px,2.1vmin,20px);-webkit-user-select:none;-webkit-t
 #login .card{max-height:94vh;overflow-y:auto;width:min(26rem,92vw)}
 #login p{font-size:.94rem;line-height:1.35;margin:0 0 .4rem}
 #login .primary{font-size:1.35rem;min-height:3rem}
+#recoveryInput,#recoveryOutput{padding:.75rem;border-radius:.65rem;background:white;color:var(--ink);font:700 1rem/1.5 monospace;user-select:text;min-width:0}
+#recoveryOutput{overflow-wrap:anywhere;user-select:all}
 #home [data-act=account1]{font-size:.9rem}
 
 body:is([data-page=club],[data-page=clubStore],[data-page=trialPause]) figure{visibility:visible}
@@ -295,9 +297,6 @@ body:is([data-page=club],[data-page=clubStore],[data-page=trialPause]) figure{vi
 #clubHelp,#personal{font-size:.85rem}
 @media(max-aspect-ratio:1/1){#clubGrid{grid-template-columns:1fr}#standings{flex:auto;max-height:11rem}}
 
-.turnGuide{position:absolute;top:3vh;left:50%;transform:translateX(-50%);background:var(--ink);border:.15rem solid white;border-radius:1rem;padding:.45rem .85rem;font:1.22rem Lilita;color:#8ee9ff;box-shadow:0 .22rem #06163266}
-.split #turn1{left:25%;top:15vh}
-.split #turn2{left:75%;top:15vh}
 #choose #fitting{left:max(3.2vw,var(--left,0px));width:min(51vw,34rem);max-height:88dvh;gap:.72rem;padding:1.25rem 1.4rem;overflow:auto;top:48%}
 #fitting header,#fitting footer{display:flex;align-items:center;gap:.8rem}
 #fitting h1{font-size:2rem;margin:.11rem 0 0}
@@ -325,7 +324,6 @@ body:is([data-page=club],[data-page=clubStore],[data-page=trialPause]) figure{vi
  #fitting #options button{height:5.3rem}
  #fitting #options b,#fitting #fitTabs button{font-size:1rem}
  #fitting #options span,#fitDetail{font-size:.84rem}
- .turnGuide{top:14vh}
 }
 @media (orientation:landscape) and (max-height:520px){
  #choose #fitting{max-height:94dvh;padding:.78rem;gap:.4rem;top:50%}
@@ -334,4 +332,32 @@ body:is([data-page=club],[data-page=clubStore],[data-page=trialPause]) figure{vi
  #fitting #fitTabs button{min-height:2.4rem}
  #fitInfo{min-height:2.4rem}
  #fitting h1{font-size:1.5rem}
+}
+
+body[data-page=depot] figure{visibility:visible}
+#garage .card{max-height:94dvh;overflow-y:auto}
+#depot{display:flex;align-items:center;padding:2vh 0 2vh max(3vw,var(--left,0px))}
+#depot .card{width:min(46vw,27rem);padding:1.15rem;gap:.56rem;max-height:94dvh;overflow:auto;text-align:center}
+#depot header,.depotLine,.specLine{display:flex;justify-content:space-between;align-items:center;gap:.4rem}
+#depot header{font-size:.85rem}
+#depot h1{font-size:1.85rem;margin:.11rem 0 0}
+#depot button{min-height:2.22rem;padding:.38rem .5rem;font-size:.92rem;line-height:1.1}
+#depot .depotLine button{font:2rem/.8 Lilita;width:2.35rem}
+#depot .primary{font:1.22rem Lilita;min-height:2.84rem}
+#depot .depotPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#depotPerk,#homeHint{font-size:.84rem;color:#cfe5ff}
+#depot .specLine,.homePanel{border-radius:1rem;background:#081e43;padding:.7rem}
+#depot .specLine span{flex:1;font-size:.75rem;color:#8ee8fa}
+#depot .specLine b{display:block;color:white;font:1.13rem Lilita}
+.homePanel{display:grid;gap:.4rem}
+#coatSample{width:1rem;height:1rem;border-radius:50%;border:2px solid white;flex-shrink:0}
+#depot .card button:disabled{opacity:.68}
+@media(orientation:portrait){
+ #depot{align-items:flex-end;justify-content:center;padding:0 0 max(2vh,var(--low,0px))}
+ #depot .card{width:min(94vw,30rem);max-height:60dvh}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #depot .card{width:50vw;font-size:1.16rem;padding:.8rem}
+ #depot button{min-height:3.1rem;font-size:1.16rem}
+ #depot .specLine b,#depotPerk,#homeHint,#depot small{font-size:1.1rem}
 }

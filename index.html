@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Eilandstreken • Vol Gas op Flakkee!</title>
 <link rel="icon" href="Eilandstreken-logo.png">
-<link rel="stylesheet" href="stijl.css?v=a86fbd3">
-<link rel="stylesheet" href="eilandkaart.css?v=a86fbd3">
-<link rel="stylesheet" href="eilandboek.css?v=a86fbd3">
+<link rel="stylesheet" href="stijl.css?v=794be4a">
+<link rel="stylesheet" href="eilandkaart.css?v=794be4a">
+<link rel="stylesheet" href="eilandboek.css?v=794be4a">
 </head>
 <body data-page="home">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -43,6 +43,11 @@
   <p id="loginHelp" role="status"></p>
   <button data-act="login" class="primary">Inloggen</button>
   <button data-act="register">Nieuwe passkey maken</button>
+  <button data-act="recover">Passkey kwijt?</button>
+  <input id="recoveryInput" aria-label="Herstelcode" type="password" placeholder="Herstelcode" autocomplete="off" maxlength="64" spellcheck="false" hidden>
+  <button data-act="replaceKey" class="primary" hidden>Passkey vervangen</button>
+  <code id="recoveryOutput" hidden></code>
+  <button data-act="issueCode" hidden>Herstelcode maken</button>
   <button data-act="logout">Uitloggen</button>
   <button data-act="loginBack">Terug</button>
  </div>
@@ -62,7 +67,6 @@
 <section id="game" hidden>
  <div id="mission"><svg><use href="#flag"/></svg><div><small id="goal"></small><b id="task"></b></div></div>
  <button class="round" data-act="pause" aria-label="Pauze"><svg><use href="#pause"/></svg></button>
- <div class="turnGuide" id="turn1" hidden></div><div class="turnGuide" id="turn2" hidden></div>
  <div id="minimap"><canvas id="map" width="320" height="320" aria-label="Minikaart"></canvas><div id="street"></div></div>
  <div id="minimap2"><canvas id="map2" width="320" height="320" aria-label="Minikaart speler twee"></canvas><div id="street2"></div></div>
  <div id="divider"></div>
@@ -182,6 +186,7 @@
    <button data-act="bind2"><svg><use href="#pad"/></svg><span>Speler 2</span><b id="pad2"></b></button>
   </div>
   <p id="duoHelp" role="status"></p>
+  <button data-act="depot2">Thuisgarage · Speler 2</button>
   <button data-act="closet2">Kledingkast · Speler 2</button>
   <button data-act="account2" hidden>Speler 2 · Gast</button>
 
@@ -205,11 +210,43 @@
   <p>Een reuzenboterham met hagelslag voor op je Polder Rally. Eenmaal gekocht wissel je gratis.</p>
   <button data-act="roof"></button>
   <button data-act="sprinkles" hidden>Hagelslaglak</button>
+  <button data-act="depot1" class="primary">Mijn thuisgarage</button>
   <button data-act="unstick">Auto loszetten</button>
   <button data-act="compare">Voertuigen vergelijken</button>
   <button data-act="drivers">Bestuurders &amp; specials</button>
   <button data-act="showCars">Mijn schuurvondsten</button>
   <button data-act="pause"><svg><use href="#back"/></svg>Terug</button>
+ </div>
+</section>
+<section id="depot" hidden>
+ <div class="card">
+  <header><span id="depotSeat" class="eyebrow"></span><b id="depotMoney"></b></header>
+  <div class="depotLine">
+   <button data-act="carPrev" aria-label="Vorige auto">‹</button>
+   <div aria-live="polite"><small id="depotIndex"></small><h1 id="depotName"></h1></div>
+   <button data-act="carNext" aria-label="Volgende auto">›</button>
+  </div>
+  <div id="depotPerk"></div>
+  <div class="specLine">
+   <span>Weg<b id="depotRoad"></b></span><span>Terrein<b id="depotGrass"></b></span><span>0–50 km/u<b id="depotTime"></b></span>
+  </div>
+  <button class="primary" data-act="deliver">Hier bezorgen</button>
+  <div class="depotPair">
+   <button data-act="favorite"></button>
+   <button data-act="upgrade"></button>
+   <button data-act="coat"><i id="coatSample"></i><span id="coatName"></span> ›</button>
+   <button data-act="coatApply"></button>
+  </div>
+  <div class="homePanel">
+   <small id="homeName"></small>
+   <span id="homeHint"></span>
+   <div class="depotPair">
+    <button data-act="settle">Hier wonen</button>
+    <button data-act="goHome">Naar huis</button>
+    <button data-act="clearHome">Plein als start</button>
+    <button data-act="depotBack">Terug</button>
+   </div>
+  </div>
  </div>
 </section>
 <section class="overlay" id="compare" hidden>
@@ -377,5 +414,5 @@
 <div id="notice" role="status"></div>
 </main>
 <div id="error">Eilandstreken laden…</div>
-<script src="spel.js?v=a86fbd3"></script>
+<script src="spel.js?v=794be4a"></script>
 </body></html>
